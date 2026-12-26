@@ -135,6 +135,10 @@ body.article { display: block; height: auto; }
 [data-view="days"] .block { inset-inline: 2px; padding: 2px 7px; border-radius: 8px; font-size: .8125rem; }
 [data-view] .block.short { padding-block: 0; }
 [data-view] .block.tiny { border-radius: 4px; font-size: .6875rem; line-height: 1; }
+/* In 3 days, a long name in a one-hour block takes a second line, in text small enough for two. The time goes beside a name that leaves room. */
+[data-view="days"] .block.short:not(.tiny) { flex-flow: row wrap; align-content: safe center; white-space: normal; font-size: .6875rem; line-height: 1.1; }
+[data-view="days"] .block.short:not(.tiny) b { max-width: 100%; }
+[data-view="days"] .trip { line-height: 1.25; white-space: normal; overflow-wrap: anywhere; }
 
 /* Month */
 #month { display: flex; width: max-content; min-height: 100%; }
